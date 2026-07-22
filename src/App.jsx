@@ -4,14 +4,19 @@ import "./App.css";
 export default function App() {
   const [inputPlayerName, setInputPlayerName] = useState("");
   const [inputPlayerDiscription, setInputPlayerDiscription] = useState("");
+  const [inputSearchPlayer, setInputSearchPlayer] = useState("");
   const [players, setPlayers] = useState([]);
+
+  const handleChangeNameTag = (event) => {
+    setInputPlayerName(event.target.value);
+  };
 
   const handleChangeDiscription = (event) => {
     setInputPlayerDiscription(event.target.value);
   };
 
-  const handleChangeNameTag = (event) => {
-    setInputPlayerName(event.target.value);
+  const handleChangeSearchPlayer = (event) => {
+    setInputSearchPlayer(event.target.value);
   };
 
   const handleSubmit = () => {
@@ -34,30 +39,51 @@ export default function App() {
     setInputPlayerDiscription("");
   };
 
+  const filteredPlayers = players.filter((p) =>
+    p.name.toLowerCase().includes(inputSearchPlayer.toLowerCase()),
+  );
+
   return (
-    <main>
-      <div>
+    <main className="app-container">
+      <div className="input-group">
         <input
+          className="input-field input-name"
           onChange={handleChangeNameTag}
           value={inputPlayerName}
           placeholder="Player#EUW1"
           onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
         />
       </div>
-      <div>
+      <div className="input-group">
         <input
+          className="input-field input-desc"
           onChange={handleChangeDiscription}
           value={inputPlayerDiscription}
           placeholder="very bad player"
           onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
         />
       </div>
-      <button onClick={handleSubmit}>NOTE</button>
+      <button className="submit-btn" onClick={handleSubmit}>
+        NOTE
+      </button>
+      <div className="search-group">
+        <input
+          className="input-field input-search"
+          onChange={handleChangeSearchPlayer}
+          value={inputSearchPlayer}
+          placeholder="Search by name..."
+        />
+      </div>
 
-      <ul>
-        {players.map((p) => (
-          <li key={p.id}>
-            {p.name}#{p.tag} -- {p.discription}
+      <ul className="players-list">
+        {filteredPlayers.map((p) => (
+          <li key={p.id} className="player-card">
+            <div className="player-header">
+              <span className="player-avatar">👤</span>
+              <span className="player-name">{p.name}</span>
+              {p.tag && <span className="player-tag">#{p.tag}</span>}
+            </div>
+            <p className="player-desc">{p.discription}</p>
           </li>
         ))}
       </ul>
